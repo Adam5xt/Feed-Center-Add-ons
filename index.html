@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premiere Pro Random Pratique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 0;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .instructions h2 {
+            color: #e0e7ff;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .instructions p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .assignments {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .assignments h3 {
+            color: #c7d2fe;
+            margin-bottom: 15px;
+        }
+
+        .assignments ul {
+            list-style: none;
+        }
+
+        .assignments li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .assignments li:last-child {
+            border-bottom: none;
+        }
+
+        .student-name {
+            font-weight: bold;
+            color: #ddd6fe;
+        }
+
+        .card-label {
+            color: #a5b4fc;
+            font-weight: 600;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            justify-items: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #e0e7ff;
+            text-align: center;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 250px;
+            height: 400px;
+            margin: 0 auto 20px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .card-description {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .card-description h4 {
+            color: #c7d2fe;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .card-description p {
+            line-height: 1.6;
+            color: #e0e7ff;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer p {
+            color: #c7d2fe;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+
+            .video-container {
+                max-width: 200px;
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Premiere Pro Random Pratique</h1>
+        </div>
+
+        <div class="instructions">
+            <h2>Instructions de l'Exercice</h2>
+            <p>Chacun d'entre vous a déjà choisi une carte. Vous devez éditer une vidéo exactement comme celle de votre carte, extraire la voix de la vidéo et l'éditer de manière nouvelle en utilisant toutes les compétences que vous avez apprises lors des sessions Premiere Pro.</p>
+            
+            <div class="assignments">
+                <h3>Liste de vos choix :</h3>
+                <ul>
+                    <li><span class="student-name">Mariem Naffety</span> : <span class="card-label">Carte A</span></li>
+                    <li><span class="student-name">Amatou Allah</span> : <span class="card-label">Carte B</span></li>
+                    <li><span class="student-name">Mohamed Ali & Obayd</span> : <span class="card-label">Carte C</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cards-container">
+            <!-- Card A -->
+            <div class="card">
+                <h3>Carte A</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/QxG0MGRGVuk" 
+                            title="Video Example A" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="card-description">
+                    <h4>Description :</h4>
+                    <p>🎬 Cette vidéo porte sur un parfum appelé Le Male Elixir. Tu dois recréer cette publicité en utilisant la voix présente dans la vidéo. Tu peux faire des recherches sur le produit – tu as déjà le nom et le thème. Et surtout, n’oublie pas d’appliquer tout ce que tu as appris dans cette vidéo ! Rabbi maâkom ❤️</p>
+                </div>
+            </div>
+
+            <!-- Card B -->
+            <div class="card">
+                <h3>Carte B</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/A7IhQ9YCK5I" 
+                            title="Video Example B" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="card-description">
+                    <h4>Description :</h4>
+                    <p>🎬 Ta vidéo porte sur un produit qui peut être utilisé sur un mur. Tu as déjà l’image, tu peux utiliser ChatGPT pour trouver le nom exact de ce produit afin de faciliter ta recherche de vidéos. Sois malin et créatif – les outils d’IA vont beaucoup t’aider !Rabbi maâkom ❤️</p>
+                </div>
+            </div>
+
+            <!-- Card C -->
+            <div class="card">
+                <h3>Carte C</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/7Ibtv-amiSo" 
+                            title="Video Example C" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="card-description">
+                    <h4>Description :</h4>
+                    <p>🎬 Ta vidéo est une publicité pour un produit : un casque audio, un produit assez standard. Mais ton vrai défi, ce sont les sous-titres. Donne le meilleur de toi-même pour les reproduire, et utilise toutes tes compétences sur Premiere Pro pour recréer la même vidéo. Assure-toi d’appliquer chaque type d’animation présent dans cette vidéo !Rabbi maâkom ❤️</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Bonne chance avec votre projet Premiere Pro ! Utilisez toutes vos compétences créatives.</p>
+        </div>
+    </div>
+</body>
+</html>
